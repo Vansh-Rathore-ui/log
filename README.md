@@ -2,15 +2,15 @@
 
 <div align="center">
 
-![LogIQ Banner](https://img.shields.io/badge/LogIQ-v1.0.0-00ff96?style=for-the-badge&logo=security&logoColor=white)
+![LogIQ](https://img.shields.io/badge/LogIQ-v1.0.0-00ff96?style=for-the-badge&logo=security&logoColor=white)
 
 **Advanced AI-Powered Cybersecurity Platform for Threat Detection & Analysis**
 
-[![MIT License](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](https://choosealicense.com/licenses/mit/)
-[![Python](https://img.shields.io/badge/Python-3.7+-blue.svg?style=flat-square)](https://python.org)
-[![Next.js](https://img.shields.io/badge/Next.js-15-black.svg?style=flat-square)](https://nextjs.org)
+[![MIT License](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.7+-blue.svg?style=flat-square&logo=python)](https://python.org)
+[![Next.js](https://img.shields.io/badge/Next.js-15-black.svg?style=flat-square&logo=next.js)](https://nextjs.org)
 [![MITRE ATT&CK](https://img.shields.io/badge/MITRE-ATT%26CK-red.svg?style=flat-square)](https://attack.mitre.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-Latest-009688.svg?style=flat-square)](https://fastapi.tiangolo.com)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Latest-009688.svg?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com)
 
 [🚀 Quick Start](#-quick-start) • [📖 Documentation](#-documentation) • [🛠️ Features](#-features) • [🤝 Contributing](#-contributing)
 
@@ -20,240 +20,297 @@
 
 ## 🎯 Overview
 
-LogIQ is a comprehensive, AI-enhanced cybersecurity platform that combines **real-time log analysis**, **MITRE ATT&CK framework integration**, and **intelligent threat detection** into a unified solution. Built for security professionals, incident responders, and SOC teams.
+LogIQ is an AI-enhanced cybersecurity platform that combines **security log analysis**, **MITRE ATT&CK framework integration**, and **intelligent threat detection** into a unified solution.
+
+It is designed to simplify security monitoring and investigation by transforming raw system logs into meaningful security insights.
+
+LogIQ brings together automated log collection, AI-powered analysis, semantic search, and an interactive dashboard to help users identify suspicious activities and understand potential threats.
 
 ### 🌟 Why LogIQ?
 
-- **🧠 AI-Powered Analysis**: Leverages AWS Bedrock Titan embeddings and Google Gemini for intelligent threat detection
-- **🎯 MITRE ATT&CK Integration**: Automatic mapping of security events to MITRE ATT&CK techniques
-- **⚡ Real-time Monitoring**: Live log extraction from Windows Event Logs with MongoDB storage
-- **🖥️ Modern Web Interface**: Next.js-powered dashboard with interactive threat visualization
-- **🔧 CLI Tools**: Comprehensive command-line interface for automated operations
-- **📊 Advanced Analytics**: Vector similarity search using ChromaDB for pattern recognition
+- 🧠 **AI-Powered Analysis:** Uses Google Gemini and AWS Bedrock Titan embeddings for intelligent threat analysis.
+- 🎯 **MITRE ATT&CK Integration:** Connects security events with relevant MITRE ATT&CK tactics and techniques.
+- ⚡ **Automated Monitoring:** Collects and processes Windows Event Logs.
+- 🖥️ **Modern Dashboard:** Provides an interactive Next.js interface for security monitoring.
+- 🔧 **CLI Automation:** Offers command-line tools for managing monitoring and analysis workflows.
+- 📊 **Semantic Search:** Uses ChromaDB for vector-based similarity search and contextual retrieval.
 
 ## 🏗️ Architecture
 
-LogIQ consists of three main components:
+LogIQ consists of three primary components:
 
+```text
+┌────────────────────┐
+│   🖥️ Client        │
+│   Next.js          │
+│                    │
+│  • Dashboard       │
+│  • Threat Analytics│
+│  • MITRE Search    │
+└─────────┬──────────┘
+          │
+          ▼
+┌────────────────────┐
+│   🚀 Server        │
+│   FastAPI          │
+│                    │
+│  • REST API        │
+│  • Threat Analysis │
+│  • RAG Integration │
+│  • Database Access │
+└─────────┬──────────┘
+          │
+          ▼
+┌────────────────────┐
+│   🤖 AI Agent      │
+│   Python CLI       │
+│                    │
+│  • Log Collection  │
+│  • AI Analysis     │
+│  • MongoDB Sync    │
+│  • Automation      │
+└────────────────────┘
 ```
-┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
-│   🖥️ Client     │    │   🚀 Server      │    │  🤖 AI Agent   │
-│   (Next.js)     │◄──►│   (FastAPI)      │◄──►│   (CLI Tool)    │
-│                 │    │                  │    │                 │
-│ • Dashboard     │    │ • REST API       │    │ • Log Monitor   │
-│ • Threat Viz    │    │ • MITRE Search   │    │ • AI Analysis   │
-│ • MITRE Search  │    │ • ChromaDB RAG   │    │ • MongoDB Sync  │
-└─────────────────┘    └──────────────────┘    └─────────────────┘
-```
+
+### Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | Next.js 15, React |
+| Backend | Python, FastAPI |
+| AI Analysis | Google Gemini |
+| Embeddings | AWS Bedrock Titan |
+| Vector Database | ChromaDB |
+| Database | MongoDB |
+| Threat Intelligence | MITRE ATT&CK |
+| Encryption | PBKDF2, Fernet |
 
 ## ✨ Features
 
-### 🔍 **Threat Detection & Analysis**
+### 🔍 Threat Detection & Analysis
 
-- **Real-time Log Monitoring**: Continuous extraction from Windows Security/System Event Logs
-- **AI-Powered Classification**: Automatic threat severity assessment using Gemini AI
-- **MITRE ATT&CK Mapping**: Intelligent technique identification and categorization
-- **Vector Similarity Search**: ChromaDB-powered pattern matching for anomaly detection
+- **Security Log Monitoring:** Collects Windows Security and System Event Logs.
+- **AI-Powered Classification:** Analyzes suspicious activities and assesses threat severity.
+- **MITRE ATT&CK Mapping:** Helps associate security events with relevant attack techniques.
+- **Vector Similarity Search:** Uses ChromaDB for contextual retrieval and pattern matching.
 
-### 📊 **Interactive Dashboard**
+### 📊 Interactive Dashboard
 
-- **Executive Summary**: High-level threat landscape overview
-- **Timeline Visualization**: Chronological incident tracking
-- **MITRE Framework Search**: Interactive technique exploration
-- **Real-time Alerts**: Live threat notification system
+- **Executive Summary:** Overview of security events and threat activity.
+- **Timeline Visualization:** Chronological tracking of security incidents.
+- **MITRE Framework Search:** Explore tactics and techniques.
+- **Security Monitoring:** Centralized visibility into collected events.
 
-### 🛠️ **CLI & Automation**
+### 🛠️ CLI & Automation
 
-- **One-time Authentication**: Secure credential management with encryption
-- **Profile-based Monitoring**: Customizable log source configurations
-- **Scheduled Analysis**: Automated 5-minute interval processing
-- **Export Capabilities**: JSON/CSV report generation
+- **Authentication:** Credential management with encryption.
+- **Monitoring Profiles:** Configurable log source settings.
+- **Scheduled Analysis:** Supports automated monitoring workflows.
+- **Export Capabilities:** JSON and CSV report generation.
 
-### 🔐 **Security & Integration**
+### 🔐 Security & Integration
 
-- **Encrypted Storage**: PBKDF2 + Fernet encryption for sensitive data
-- **MongoDB Integration**: Scalable log storage and retrieval
-- **AWS Bedrock**: Enterprise-grade AI/ML capabilities
-- **RESTful API**: Easy integration with existing security tools
+- **Encrypted Storage:** PBKDF2-based key derivation and Fernet encryption.
+- **MongoDB Integration:** Persistent storage and retrieval of security events.
+- **AWS Bedrock:** Embedding generation.
+- **REST API:** Backend integration through FastAPI.
 
 ## 🚀 Quick Start
 
 ### Prerequisites
 
-- **Python 3.7+**
-- **Node.js 18+**
-- **MongoDB** (local or cloud)
-- **AWS Account** (for Bedrock access)
+- Python 3.7+
+- Node.js 18+
+- MongoDB (local or cloud)
+- AWS account with Bedrock access
+- Google Gemini API key
 
-### 1️⃣ Clone the Repository
-
-```bash
-git clone https://github.com/Vaibhav2154/LogIQ.git
-cd LogIQ
-```
-
-### 2️⃣ Install LogIQ CLI
+### 1. Clone the Repository
 
 ```bash
-pip install logiq-cli
+git clone https://github.com/Vansh-Rathore-ui/log.git
+cd log
 ```
 
-### 3️⃣ Authenticate and Configure
-
-```bash
-# Register and authenticate
-logiq auth register --username your_username --email your_email
-logiq auth login --username your_username
-
-# Setup monitoring profile
-logiq profile setup --log-path "C:\path\to\logs" --interval 300
-
-# Or setup dynamic Windows Event Log monitoring
-logiq profile setup-dynamic --sources security_events,system_events --interval 300
-```
-
-### 4️⃣ Start the Backend Server
+### 2. Configure the Backend
 
 ```bash
 cd server
+
+python -m venv venv
+```
+
+Activate the virtual environment.
+
+**Windows:**
+
+```powershell
+venv\Scripts\activate
+```
+
+**Linux / macOS:**
+
+```bash
+source venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
 
-# Configure environment variables
+Configure the required environment variables and credentials.
+
+If an `.env.example` file exists:
+
+```bash
 cp .env.example .env
-# Edit .env with your AWS credentials and MongoDB connection
+```
 
-# Start the server
+Update `.env` with your configuration.
+
+### 3. Start the Backend
+
+```bash
 python main.py
 ```
 
-### 5️⃣ Launch the Web Dashboard
+### 4. Configure the Frontend
+
+Open another terminal:
 
 ```bash
-cd ../client
+cd client
 npm install
 npm run dev
 ```
 
-### 6️⃣ Begin Monitoring
+Access the dashboard:
 
-```bash
-# Start real-time monitoring (status will update on dashboard)
-logiq monitor --start
-
-# Or start dynamic monitoring with real-time status updates
-logiq monitor --dynamic --interval 300
+```text
+http://localhost:3000
 ```
 
-🎉 **You're ready!** Access the dashboard at `http://localhost:3000`
+### 5. Configure the AI Agent
+
+Navigate to the AI agent directory:
+
+```bash
+cd aiagent
+```
+
+Install its dependencies using the provided requirements file, configure the required credentials, and run the supported CLI entry point.
+
+> **Note:** The AI agent may require Windows Event Log permissions and additional configuration depending on the monitoring mode.
 
 ## 📖 Documentation
 
-| Component                | Description                   | Link                                                            |
-| ------------------------ | ----------------------------- | --------------------------------------------------------------- |
-| 🤖 **AI Agent**          | CLI tool usage and automation | [CLI User Guide](aiagent/CLI_USER_GUIDE.md)                     |
-| 🚀 **Server API**        | Backend setup and deployment  | [Deployment Guide](server/DEPLOYMENT_GUIDE.md)                  |
-| 🎯 **MITRE Integration** | ATT&CK framework usage        | [MongoDB Retrieval Guide](aiagent/MONGODB_RETRIEVAL_GUIDE.md)   |
-| 📊 **Monitoring**        | Real-time log analysis        | [Dynamic Monitoring Guide](aiagent/DYNAMIC_MONITORING_GUIDE.md) |
+The following guides can be added or maintained as the project documentation evolves.
+
+| Component | Documentation |
+|---|---|
+| AI Agent | `aiagent/CLI_USER_GUIDE.md` |
+| Backend | `server/DEPLOYMENT_GUIDE.md` |
+| Database | `aiagent/MONGODB_RETRIEVAL_GUIDE.md` |
+| Monitoring | `aiagent/DYNAMIC_MONITORING_GUIDE.md` |
 
 ## 🛠️ Development
 
 ### Project Structure
 
-```
-forensiq/
-├── 🤖 aiagent/          # CLI tool and AI agent
-│   ├── cli_tool.py      # Main CLI interface
-│   ├── ai_agent.py      # AI analysis engine
-│   └── mongodb_service.py # Database operations
-├── 🚀 server/           # FastAPI backend
-│   ├── main.py          # API server
-│   ├── services/        # AI and database services
-│   └── routers/         # API endpoints
-├── 🖥️ client/           # Next.js frontend
-│   ├── app/             # App router pages
-│   ├── components/      # React components
-│   └── hooks/           # Custom hooks
-└── 📄 docs/             # Documentation
+```text
+log/
+│
+├── aiagent/
+│   ├── cli_tool.py
+│   ├── ai_agent.py
+│   └── mongodb_service.py
+│
+├── server/
+│   ├── main.py
+│   ├── services/
+│   └── routers/
+│
+├── client/
+│   ├── app/
+│   ├── components/
+│   └── hooks/
+│
+├── LICENSE
+└── README.md
 ```
 
-### 🐛 Debug Mode
+*Directory and file names above are illustrative; adjust them to match the actual repository.*
 
-Enable detailed logging:
+### Debug Mode
+
+Run the backend with automatic reloading and detailed logs:
 
 ```bash
-# CLI with verbose output
-logiq monitor --dynamic --verbose
-
-# Server with debug mode
 cd server
 uvicorn main:app --reload --log-level debug
 ```
 
+## 🗺️ Roadmap
+
+### Future Enhancements
+
+- [ ] Multi-platform log support for Linux and macOS.
+- [ ] Custom threat detection rules.
+- [ ] Advanced anomaly detection.
+- [ ] External threat intelligence integrations.
+- [ ] SIEM platform integrations.
+- [ ] Enhanced incident investigation workflows.
+- [ ] Advanced analytics and reporting.
+
 ## 🤝 Contributing
 
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
+Contributions, suggestions, and bug reports are welcome!
 
-### 🎯 Areas We Need Help
+1. Fork the repository.
+2. Create a feature branch.
+3. Implement your changes.
+4. Test your implementation.
+5. Submit a pull request.
 
-- [ ] **Additional Log Sources**: Support for Linux/macOS logs
-- [ ] **Custom MITRE Techniques**: User-defined detection rules
-- [ ] **ML Model Training**: Enhanced threat classification
-- [ ] **API Integrations**: SIEM platform connectors
-- [ ] **Performance Optimization**: Large-scale log processing
+### Reporting Issues
 
-### 🐛 Reporting Issues
+If you encounter a bug, please [open an issue](https://github.com/Vansh-Rathore-ui/log/issues) with:
 
-Found a bug? Please [open an issue](https://github.com/Vaibhav2154/LogIQ/issues) with:
-
-- Detailed description
-- Steps to reproduce
-- Expected vs actual behavior
-- System environment details
-
-## 📊 Roadmap
-
-### 🎯 Version 1.1 (Q4 2025)
-
-- [ ] Multi-platform log support (Linux/macOS)
-- [ ] Custom detection rule engine
-- [ ] Advanced ML threat scoring
-- [ ] SIEM integration APIs
-
-### 🚀 Version 2.0 (Q1 2026)
-
-- [ ] Distributed analysis cluster
-- [ ] Real-time threat intelligence feeds
-- [ ] Advanced visualization dashboard
-- [ ] Enterprise SSO integration
+- Description of the issue.
+- Steps to reproduce.
+- Expected and actual behavior.
+- Relevant environment information.
 
 ## 📄 License
 
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 ## 🙏 Acknowledgments
 
-- **MITRE Corporation** for the ATT&CK framework
-- **AWS Bedrock** for AI/ML capabilities
-- **Google Gemini** for advanced language processing
-- **ChromaDB** for vector similarity search
-- **FastAPI** and **Next.js** communities
+- [MITRE ATT&CK](https://attack.mitre.org/) for its cybersecurity knowledge base.
+- [AWS Bedrock](https://aws.amazon.com/bedrock/) for embedding capabilities.
+- [Google Gemini](https://ai.google.dev/) for AI-powered language processing.
+- [ChromaDB](https://www.trychroma.com/) for vector search.
+- [FastAPI](https://fastapi.tiangolo.com/) for backend development.
+- [Next.js](https://nextjs.org/) for frontend development.
 
 ## 🔗 Links
 
-- **📧 Email**: vaibhavvaibhu2005@gmail.com
-- **🐛 Issues**: [GitHub Issues](https://github.com/Vaibhav2154/LogIQ/issues)
-- **📖 Wiki**: [Project Wiki](https://github.com/Vaibhav2154/LogIQ/wiki)
-- **💬 Discussions**: [GitHub Discussions](https://github.com/Vaibhav2154/LogIQ/discussions)
+- **GitHub Repository:** [Vansh-Rathore-ui/log](https://github.com/Vansh-Rathore-ui/log)
+- **Issues:** [Report a bug or request a feature](https://github.com/Vansh-Rathore-ui/log/issues)
+- **Developer:** [Vansh Rathore](https://github.com/Vansh-Rathore-ui)
+- **LinkedIn:** [Connect with me](https://linkedin.com/in/vansh-r-918b15275)
 
 ---
 
 <div align="center">
 
-**⭐ Star this repository if LogIQ helps secure your environment!**
+**⭐ If you find LogIQ interesting, consider giving the repository a star!**
 
-[![GitHub stars](https://img.shields.io/github/stars/Vaibhav2154/LogIQ?style=social)](https://github.com/Vaibhav2154/LogIQ/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/Vaibhav2154/LogIQ?style=social)](https://github.com/Vaibhav2154/LogIQ/network/members)
+Built with ❤️ by [Vansh Rathore](https://github.com/Vansh-Rathore-ui)
+
+**LogIQ — Smarter Log Analysis. Better Threat Visibility. Stronger Security. 🛡️**
 
 </div>
-#   l o g  
- 
