@@ -1,0 +1,47 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: logiq-backend
+    ports:
+      # Expose on all interfaces for direct access
+      # Security is managed by AWS Security Groups
+      - "8000:8000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      - LOG_LEVEL=INFO
+      - CHROMA_PERSIST_DIRECTORY=/app/chroma_db
+    env_file:
+      - .env
+    volumes:
+      # Persist ChromaDB data
+      - chroma_data:/app/chroma_db
+      # Mount attack-stix-data if needed
+      - ./attack-stix-data:/app/attack-stix-data:ro
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/health')" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - logiq-network
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 4G
+        reservations:
+          cpus: '1'
+          memory: 2G
+
+volumes:
+  chroma_data:
+    driver: local
+
+networks:
+  logiq-network:
+    driver: bridge
